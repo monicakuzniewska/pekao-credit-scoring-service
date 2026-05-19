@@ -9,7 +9,6 @@ spring:
     password:
 
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
     show-sql: false
@@ -34,4 +33,9 @@ management:
 logging:
   level:
     com.bank.creditscoring: INFO
+    com.bank.creditscoring.aspect: DEBUG
     org.springframework.security: WARN
+
+audit:
+  logging:
+    enabled: true
