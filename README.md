@@ -4,11 +4,11 @@ Internal banking microservice for real-time credit risk assessment and scoring. 
 
 ## Technology Stack
 
-- **Java 11**
-- **Spring Boot 2.7.18**
+- **Java 17**
+- **Spring Boot 3.2.5**
 - **Spring Data JPA** with H2 in-memory database
 - **Spring Security** (basic auth, API endpoints open for development)
-- **JAXB** (javax.xml.bind) for XML report generation
+- **JAXB** (jakarta.xml.bind) for XML report generation
 - **Maven** build tool
 - **JUnit 5** for testing
 
@@ -37,7 +37,7 @@ src/main/java/com/bank/creditscoring/
 
 ## Prerequisites
 
-- **Java 11** (JDK)
+- **Java 17** (JDK)
 - **Maven 3.8+**
 
 ## Build & Run
@@ -114,6 +114,6 @@ curl http://localhost:8080/actuator/health
 
 ## Known Technical Debt
 
-- Uses `javax.xml.bind` (JAXB) for XML report generation — this API was removed from the JDK in Java 11 and relies on an explicit Maven dependency. Future Java version upgrades will require migrating to `jakarta.xml.bind`.
-- Uses `javax.persistence` annotations — Spring Boot 3.x / Jakarta EE migration will require updating to `jakarta.persistence`.
+- ~~Uses `javax.xml.bind` (JAXB) for XML report generation~~ — migrated to `jakarta.xml.bind` as part of the Java 17 / Spring Boot 3.x upgrade.
+- ~~Uses `javax.persistence` annotations~~ — migrated to `jakarta.persistence` as part of the Java 17 / Spring Boot 3.x upgrade.
 - Spring Security configuration uses deprecated `authorizeRequests()` — should migrate to `authorizeHttpRequests()` for Spring Security 6.x compatibility.

@@ -3,24 +3,23 @@ package com.bank.creditscoring.service;
 import com.bank.creditscoring.model.CreditApplication;
 import org.springframework.stereotype.Service;
 
-import javax.xml.bind.JAXBContext;
-import javax.xml.bind.JAXBException;
-import javax.xml.bind.Marshaller;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.JAXBException;
+import jakarta.xml.bind.Marshaller;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
 import java.io.StringWriter;
 import java.math.BigDecimal;
 
 /**
  * Generates XML reports for credit scoring decisions.
- * Uses JAXB (javax.xml.bind) for XML marshalling.
+ * Uses JAXB (jakarta.xml.bind) for XML marshalling.
  *
- * NOTE: This service uses the javax.xml.bind API which was part of Java EE
- * and included in JDK 8-10. It was deprecated in JDK 9 and removed in JDK 11.
- * The explicit jaxb-api dependency in pom.xml provides this functionality,
- * but the javax.* namespace will need migration to jakarta.* for Java 17+.
+ * NOTE: This service uses the Jakarta XML Binding API (jakarta.xml.bind),
+ * migrated from the legacy javax.xml.bind namespace as part of the
+ * Java 17 / Spring Boot 3.x upgrade.
  */
 @Service
 public class XmlReportService {
